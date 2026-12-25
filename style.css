@@ -1,0 +1,23 @@
+:root { --chu: #1d2733; --mo: #5b6775; --nen: #fff; --vien: #d9dfe6; --nhan: #0b5cad; --nen-nhat: #f3f6f9; }
+@media (prefers-color-scheme: dark) { :root { --chu: #e6eaef; --mo: #a3adb8; --nen: #14191f; --vien: #333d48; --nhan: #7db8f5; --nen-nhat: #1d242c; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--nen); color: var(--chu); font: 18px/1.65 system-ui, "Segoe UI", Roboto, Arial, sans-serif; }
+.dau, main, .chan { max-width: 720px; margin: 0 auto; padding: 16px 20px; }
+.dau { border-bottom: 1px solid var(--vien); font-weight: 600; }
+.dau a { color: inherit; text-decoration: none; }
+a { color: var(--nhan); overflow-wrap: anywhere; }
+h1 { font-size: 1.7rem; line-height: 1.3; margin: 24px 0 8px; }
+h2 { font-size: 1.3rem; line-height: 1.35; margin: 32px 0 8px; }
+.ngay, .muc-luc time, .chan { color: var(--mo); font-size: .9rem; }
+.ngay { margin: 0 0 8px; }
+.nhan { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; }
+.nhan li { background: var(--nen-nhat); border-radius: 4px; padding: 2px 10px; font-size: .85rem; }
+.hinh { display: block; width: 100%; height: auto; border-radius: 6px; margin: 16px 0; }
+.than table { display: block; overflow-x: auto; border: 0; margin: 16px 0; }
+.than th, .than td { border: 1px solid var(--vien); padding: 8px 12px; vertical-align: top; }
+.than th { background: var(--nen-nhat); }
+.muc-luc { margin: 24px 0; padding: 0; list-style: none; }
+.muc-luc li { border-top: 1px solid var(--vien); padding: 16px 0; }
+.muc-luc a { font-size: 1.1rem; font-weight: 600; }
+.muc-luc p { margin: 4px 0; }
+.chan { border-top: 1px solid var(--vien); margin-top: 32px; }
