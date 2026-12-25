@@ -1,10 +1,10 @@
 ---
 layout: khung
 ---
-<h1>{{ site.title | escape }}</h1>
-<p>{{ site.description | escape }}</p>
-{% assign cac_bai = site.bai | sort: "date" | reverse %}
-<ul class="muc-luc">
-{% for b in cac_bai %}<li><a href="{{ b.url }}">{{ b.title | escape }}</a><p>{{ b.description | escape }}</p><time datetime="{{ b.date | date_to_xmlschema }}">{{ b.date | date: "%d/%m/%Y" }}</time></li>
-{% endfor %}</ul>
-<p>Website của Hoàng Nam Bình Dương: <a href="https://hoangnambinhduong.com/">https://hoangnambinhduong.com/</a></p>
+{% assign t = site.data.thuong_hieu %}{% assign cac_bai = site.bai | sort: "date" | reverse %}
+<section class="nen">{% include cung.html %}<div class="trong mo-dau"><div><h1>{{ t.tieu_de | escape }}</h1><p>{{ t.mo_ta | escape }}</p></div>
+{% for b in cac_bai limit:1 %}<a class="moi" href="{{ b.url }}">{% if b.image %}<img src="{{ b.image }}" alt="{{ b.mo_ta_anh | escape }}">{% endif %}<span>{{ b.title | escape }}<small>Bài mới nhất, {{ b.date | date: "%d/%m/%Y" }}</small></span></a>{% endfor %}
+</div></section>
+{% if cac_bai.size > 1 %}<section class="trong khoi"><h2>Các bài khác</h2><ul class="muc-luc">
+{% for b in cac_bai offset:1 %}{% include hang.html b=b %}{% endfor %}</ul></section>{% endif %}
+<section class="nhat"><div class="trong ve"><div><h2>{{ t.ten | escape }}</h2><p>{{ t.gioi_thieu | escape }}</p><p><a href="{{ t.website }}">{{ t.website | escape }}</a></p></div><ul>{% for d in t.dich_vu %}<li>{{ d | escape }}</li>{% endfor %}</ul></div></section>
