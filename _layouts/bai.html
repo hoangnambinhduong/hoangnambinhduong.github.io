@@ -1,13 +1,21 @@
 ---
 layout: khung
 ---
+{% assign t = site.data.thuong_hieu %}{% assign phan = content | split: "<h2>" %}
 <article class="bai">
+<header class="nen nen-bai">{% include cung.html %}<div class="trong"><p class="duong"><a href="/">Trang chủ</a></p>
 <h1>{{ page.title | escape }}</h1>
 <p class="ngay"><time datetime="{{ page.date | date_to_xmlschema }}">Đăng ngày {{ page.date | date: "%d/%m/%Y" }}</time></p>
 {% if page.nhan %}<ul class="nhan">{% for n in page.nhan %}<li>{{ n | escape }}</li>{% endfor %}</ul>{% endif %}
-{% if page.image %}<img class="hinh" src="{{ page.image }}" alt="{{ page.mo_ta_anh | escape }}">{% endif %}
-<div class="than">
-{{ content }}
+</div></header>
+<div class="trong hai">
+{% if phan.size > 2 %}<nav class="trong-bai" aria-label="Trong bài này"><b>Trong bài này</b><ol>{% for p in phan offset:1 %}<li><a href="#muc-{{ forloop.index }}">{{ p | split: "</h2>" | first }}</a></li>{% endfor %}</ol></nav>{% endif %}
+<div class="chinh">{% if page.image %}<img class="hinh" src="{{ page.image }}" alt="{{ page.mo_ta_anh | escape }}">{% endif %}
+<div class="than">{{ phan | first }}{% for p in phan offset:1 %}<h2 id="muc-{{ forloop.index }}">{{ p }}{% endfor %}</div></div>
 </div>
 </article>
-<p class="ve"><a href="/">Xem các bài khác</a></p>
+<div class="trong"><aside class="hoi"><div><b>{{ t.loi_moi | first | escape }}</b>{{ t.loi_moi | last | escape }}</div><a class="goi" href="tel:{{ t.so_goi }}">Gọi {{ t.dien_thoai | escape }}</a></aside></div>
+{% assign khac = site.bai | sort: "date" | reverse %}{% assign dem = 0 %}
+{% if khac.size > 1 %}<section class="trong khoi"><h2>Đọc tiếp</h2><ul class="muc-luc">
+{% for b in khac %}{% if dem < 3 and b.url != page.url and b.nhan.first == page.nhan.first %}{% assign dem = dem | plus: 1 %}{% include hang.html b=b %}{% endif %}{% endfor %}
+{% for b in khac %}{% if dem < 3 and b.url != page.url and b.nhan.first != page.nhan.first %}{% assign dem = dem | plus: 1 %}{% include hang.html b=b %}{% endif %}{% endfor %}</ul></section>{% endif %}
