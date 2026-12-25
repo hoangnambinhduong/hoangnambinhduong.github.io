@@ -1,0 +1,14 @@
+title: "Hoàng Nam Bình Dương: thủ tục và kế toán cho công ty nhỏ"
+description: "Bảng tra, mốc ngày và cách chuẩn bị giấy tờ cho chủ công ty nhỏ. Do Hoàng Nam Bình Dương biên soạn."
+url: https://hoangnambinhduong.github.io
+lang: vi
+locale: vi_VN
+timezone: Asia/Ho_Chi_Minh
+# Đồng hồ hai máy lệch vài phút thì bài vừa đăng vẫn phải hiện
+future: true
+collections:
+  bai:
+    output: true
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
