@@ -1,17 +1,19 @@
 <!doctype html>
-<html lang="vi">
+{% assign t = site.data.thuong_hieu %}<html lang="vi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ page.title | default: site.title | escape }}</title>
 {% seo title=false %}
-<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/bieu-tuong.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/thuong-hieu.css">
+<link rel="stylesheet" href="/giao-dien.css">
 </head>
 <body>
-<header class="dau"><a href="/">{{ site.title | escape }}</a></header>
+<header class="dau"><div class="trong"><a class="ten" href="/">{% if t.logo != "" %}<img src="/{{ t.logo }}" alt="">{% endif %}<span><b>{{ t.ten | escape }}</b><small>{{ t.dong_phu | escape }}</small></span></a><a class="goi" href="tel:{{ t.so_goi }}">Gọi<span>&nbsp;{{ t.dien_thoai | escape }}</span></a></div></header>
 <main>
 {{ content }}
 </main>
-<footer class="chan">Do Hoàng Nam Bình Dương biên soạn. Quy định có thể thay đổi, hãy đối chiếu văn bản mới nhất trước khi làm thủ tục.</footer>
+<footer class="chan"><div class="trong"><p><b>{{ t.ten | escape }}</b><br>Điện thoại {{ t.dien_thoai | escape }}</p><p>{{ t.luu_y | escape }}</p></div></footer>
 </body>
 </html>
