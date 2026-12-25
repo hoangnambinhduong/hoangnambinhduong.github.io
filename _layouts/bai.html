@@ -1,0 +1,13 @@
+---
+layout: khung
+---
+<article class="bai">
+<h1>{{ page.title | escape }}</h1>
+<p class="ngay"><time datetime="{{ page.date | date_to_xmlschema }}">Đăng ngày {{ page.date | date: "%d/%m/%Y" }}</time></p>
+{% if page.nhan %}<ul class="nhan">{% for n in page.nhan %}<li>{{ n | escape }}</li>{% endfor %}</ul>{% endif %}
+{% if page.image %}<img class="hinh" src="{{ page.image }}" alt="{{ page.mo_ta_anh | escape }}">{% endif %}
+<div class="than">
+{{ content }}
+</div>
+</article>
+<p class="ve"><a href="/">Xem các bài khác</a></p>
