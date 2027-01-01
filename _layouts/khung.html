@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ page.title | default: site.title | escape }}</title>
 {% seo title=false %}
-<link rel="icon" href="/bieu-tuong.svg" type="image/svg+xml">
+{% if t.the_google and t.the_google != "" %}<meta name="google-site-verification" content="{{ t.the_google | escape }}">
+{% endif %}<link rel="icon" href="/bieu-tuong.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/thuong-hieu.css">
 <link rel="stylesheet" href="/giao-dien.css">
 </head>
